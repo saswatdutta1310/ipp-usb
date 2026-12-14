@@ -56,11 +56,14 @@ jobs:
         with:
           path: rock
 
+      - name: Set up Rockcraft (${{ matrix.arch }})
+        if: matrix.cross == true
+        uses: canonical/craft-actions/rockcraft/setup@main
+
       - name: Pack with Rockcraft (${{ matrix.arch }})
         if: matrix.cross == true
-        run: |
-          sudo snap install rockcraft --classic
-          sudo rockcraft pack --platform ${{ matrix.arch }} --project-dir rock --verbose
+        working-directory: rock
+        run: sudo rockcraft pack --platform ${{ matrix.arch }} --verbose
 
       - name: Locate packed rock
         id: locate
